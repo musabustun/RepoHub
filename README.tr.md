@@ -65,7 +65,7 @@ RepoHub, farklı işletim sistemlerinde paket keşfi ve kurulumu için birleşik
     pnpm dev
     ```
 
-    Tarayıcınızda [http://localhost:3000](http://localhost:3000) adresini açın.
+    Tarayıcınızda [http://localhost:3002](http://localhost:3002) adresini açın.
 
 ## 🔄 API Kullanımı
 
