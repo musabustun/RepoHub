@@ -65,7 +65,7 @@ RepoHub provides a unified interface for package discovery and installation acro
     pnpm dev
     ```
 
-    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+    Open [http://localhost:3002](http://localhost:3002) with your browser to see the result.
 
 ## 🔄 API Usage
 
