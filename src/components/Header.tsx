@@ -45,8 +45,9 @@ export function Header({ cryptomusEnabled, onResetPreferences, hasProfile }: Hea
     <>
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 items-center justify-between">
-          <div className="flex items-center space-x-1">
-            <div className="relative h-12 w-12">
+          {/* Logo Section */}
+          <div className="flex items-center gap-2">
+            <div className="relative h-8 w-8">
               <Image
                 src="/logo.png"
                 alt="RepoHub Logo"
@@ -59,14 +60,14 @@ export function Header({ cryptomusEnabled, onResetPreferences, hasProfile }: Hea
             </span>
           </div>
 
-          <div className="flex items-center space-x-2">
-            {/* Preferences Button - Show when profile exists */}
+          {/* Action Buttons */}
+          <div className="flex items-center gap-1">
+            {/* Preferences Button */}
             {hasProfile && onResetPreferences && (
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={onResetPreferences}
-                className="w-full justify-start"
               >
                 <Settings className="h-4 w-4" />
                 <span className="ml-2 hidden sm:inline">
@@ -75,13 +76,13 @@ export function Header({ cryptomusEnabled, onResetPreferences, hasProfile }: Hea
               </Button>
             )}
 
-            {/* Support Button - Only show when Cryptomus is enabled */}
+            {/* Support Button */}
             {cryptomusEnabled && (
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setIsSupportModalOpen(true)}
-                className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/20"
+                className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/20"
               >
                 <Heart className="h-4 w-4" />
                 <span className="ml-2 hidden sm:inline">
@@ -95,7 +96,6 @@ export function Header({ cryptomusEnabled, onResetPreferences, hasProfile }: Hea
               variant="ghost"
               size="sm"
               asChild
-              className="w-full justify-start"
             >
               <a
                 href="https://github.com/yusufipk/RepoHub"
@@ -114,7 +114,6 @@ export function Header({ cryptomusEnabled, onResetPreferences, hasProfile }: Hea
               variant="ghost"
               size="sm"
               onClick={toggleTheme}
-              className="w-full justify-start"
             >
               {getThemeIcon()}
               <span className="ml-2 hidden sm:inline">
@@ -127,10 +126,9 @@ export function Header({ cryptomusEnabled, onResetPreferences, hasProfile }: Hea
               variant="ghost"
               size="sm"
               onClick={toggleLocale}
-              className="w-full justify-start"
             >
               <Globe className="h-4 w-4" />
-              <span className="ml-2 hidden sm:inline">
+              <span className="ml-2 hidden sm:inline font-medium">
                 {locale === 'tr' ? 'TR' : 'EN'}
               </span>
             </Button>

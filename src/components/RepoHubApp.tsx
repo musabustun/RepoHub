@@ -171,7 +171,7 @@ function RepoHubAppContent({ cryptomusEnabled }: { cryptomusEnabled: boolean }) 
     }
   }, [hasCompletedOnboarding, effectiveOS, availablePlatforms, selectedPlatform])
   return (
-    <div key={locale} className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800">
+    <div key={locale} className="min-h-screen bg-background">
       <Header
         cryptomusEnabled={cryptomusEnabled}
         onResetPreferences={handleCustomizePreferences}
@@ -181,19 +181,19 @@ function RepoHubAppContent({ cryptomusEnabled }: { cryptomusEnabled: boolean }) 
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+          <h1 className="text-4xl font-bold mb-4">
             RepoHub
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 mb-2">
+          <p className="text-xl text-muted-foreground mb-2">
             {t('common.subtitle')}
           </p>
-          <p className="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">
+          <p className="text-base text-muted-foreground max-w-2xl mx-auto">
             {t('common.description')}
           </p>
         </div>
 
         {/* Main Content */}
-        <div className="space-y-8">
+        <div className="space-y-6">
           {/* Recommendations Section - Show if profile is complete */}
           {hasCompletedOnboarding && profile.categories.length > 0 ? (
             <RecommendationsSection
@@ -204,10 +204,10 @@ function RepoHubAppContent({ cryptomusEnabled }: { cryptomusEnabled: boolean }) 
             />
           ) : (
             /* Empty State for Recommendations */
-            <Card className="w-full bg-gradient-to-r from-primary/5 to-secondary/5 border-dashed">
+            <Card className="w-full border-dashed">
               <CardContent className="flex flex-col items-center justify-center py-12 text-center">
-                <div className="bg-background p-4 rounded-full shadow-sm mb-4">
-                  <Sparkles className="h-8 w-8 text-primary" />
+                <div className="bg-muted p-4 rounded-2xl inline-block mb-4">
+                  <Sparkles className="h-10 w-10 text-primary" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">
                   {t('recommendations.empty_title') || 'Get Personalized Recommendations'}
@@ -222,10 +222,6 @@ function RepoHubAppContent({ cryptomusEnabled }: { cryptomusEnabled: boolean }) 
               </CardContent>
             </Card>
           )}
-
-
-
-
 
           {/* Platform Selector */}
           <PlatformSelector

@@ -59,7 +59,7 @@ export function PlatformSelector({
     return (
       <Card className="w-full">
         <CardHeader className="pb-4">
-          <CardTitle className="text-lg">{t('platform.select')}</CardTitle>
+          <CardTitle>{t('platform.select')}</CardTitle>
           <CardDescription className="text-sm">
             {t('platform.description')}
           </CardDescription>
@@ -76,7 +76,7 @@ export function PlatformSelector({
   return (
     <Card className="w-full">
       <CardHeader className="pb-4">
-        <CardTitle className="text-lg flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2">
           {t('platform.select')}
           {isLocked && <Lock className="h-4 w-4 text-muted-foreground" />}
         </CardTitle>
@@ -86,7 +86,7 @@ export function PlatformSelector({
       </CardHeader>
       <CardContent className="pt-0">
         <TooltipProvider>
-          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {platforms.map((platform) => {
               const isSelected = selectedPlatform?.id === platform.id
               const isDisabled = isLocked && !isSelected
@@ -95,17 +95,21 @@ export function PlatformSelector({
                 <Button
                   key={platform.id}
                   variant="outline"
-                  className={`h-12 px-2 py-1 flex flex-col items-center justify-center gap-1 rounded-md border transition-colors w-full
+                  className={`h-20 px-3 py-2 flex flex-col items-center justify-center gap-2 rounded-lg border transition-all w-full
                     ${isSelected
-                      ? 'border-primary ring-2 ring-primary/60 bg-primary/5'
-                      : 'border-border hover:bg-secondary/60'}
+                      ? 'border-primary bg-accent shadow-sm'
+                      : 'border-border hover:bg-accent'
+                    }
                     ${isDisabled ? 'opacity-50 cursor-not-allowed' : ''}
                   `}
                   onClick={() => !isLocked && onPlatformSelect(platform)}
                   disabled={isDisabled}
                 >
                   <div
-                    className={`h-5 w-5 ${isSelected ? 'text-foreground' : 'text-muted-foreground'}`}
+                    className={`h-6 w-6 ${isSelected
+                        ? 'text-primary'
+                        : 'text-muted-foreground'
+                      }`}
                     style={{
                       WebkitMaskImage: `url(${iconBase(iconSlug[platform.id] || 'linux')})`,
                       maskImage: `url(${iconBase(iconSlug[platform.id] || 'linux')})`,
@@ -118,8 +122,11 @@ export function PlatformSelector({
                       backgroundColor: 'currentColor'
                     } as React.CSSProperties}
                   />
-                  <div className="text-center">
-                    <div className="font-medium text-xs leading-tight truncate max-w-[90px]">{platform.name}</div>
+                  <div className="text-center w-full">
+                    <div className={`font-semibold text-sm leading-tight truncate ${isSelected ? 'text-primary' : 'text-foreground'
+                      }`}>
+                      {platform.name}
+                    </div>
                   </div>
                 </Button>
               )
